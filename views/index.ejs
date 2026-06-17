@@ -1,0 +1,33 @@
+<div class="index-layout">
+    <div class="calendar-box">
+        <div class="calendar-header">2026년 6월</div>
+        <div class="calendar-grid">
+            <div class="day-name">일</div>
+            <div class="day-name">월</div>
+            <div class="day-name">화</div>
+            <div class="day-name">수</div>
+            <div class="day-name">목</div>
+            <div class="day-name">금</div>
+            <div class="day-name">토</div>
+
+            <div class="calendar-day empty"></div>
+            
+            <% for(let i = 1; i <= 30; i++) { %>
+                <% 
+                    // 날짜 포맷을 두 자리로 맞추기 (예: 1일 -> 01일)
+                    let dayString = i < 10 ? '0' + i : i; 
+                %>
+                <div class="calendar-day" onclick="location.href='/date/06월 <%= dayString %>일'">
+                    <%= i %>
+                </div>
+            <% } %>
+        </div>
+    </div>
+    <div class="message">
+        <% if (typeof isLoggedIn !== 'undefined' && isLoggedIn) { %>
+            <p>원하는 날짜를 클릭하세요</p>
+        <% } else { %>
+            <p>로그인 해야 서비스를<br>이용할 수 있어요!</p>
+        <% } %>
+    </div>
+</div>

@@ -1,0 +1,66 @@
+<%- include('include/_header_date') %>
+
+<div class="form-container">
+    <form action="/edit/<%= date %>/<%= payment._id %>?_method=PUT" method="POST">
+    
+    <div class="form-group">
+        <label>결제 시간</label>
+        <input type="time" name="paymentTime" value="<%= payment.paymentTime %>" required>
+    </div>
+
+    <div class="form-group">
+        <label>구분</label>
+        <select name="type" required>
+            <option value="지출" <%= payment.type === '지출' ? 'selected' : '' %>>지출</option>
+            <option value="수입" <%= payment.type === '수입' ? 'selected' : '' %>>수입</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>카테고리</label>
+        <select name="category" required>
+            <optgroup label="식생활">
+                <option value="식비" <%= payment.category === '식비' ? 'selected' : '' %>>식비</option>
+                <option value="카페/간식" <%= payment.category === '카페/간식' ? 'selected' : '' %>>카페/간식</option>
+                <option value="회식/모임" <%= payment.category === '회식/모임' ? 'selected' : '' %>>회식/모임</option>
+            </optgroup>
+            <optgroup label="생활/고정지출">
+                <option value="교통비" <%= payment.category === '교통비' ? 'selected' : '' %>>교통비</option>
+                <option value="통신비" <%= payment.category === '통신비' ? 'selected' : '' %>>통신비</option>
+                <option value="자동결제" <%= payment.category === '자동결제' ? 'selected' : '' %>>자동결제 (구독 등)</option>
+                <option value="쇼핑/생필품" <%= payment.category === '쇼핑/생필품' ? 'selected' : '' %>>쇼핑/생필품</option>
+            </optgroup>
+            <optgroup label="학업/자기계발">
+                <option value="교재/응시료" <%= payment.category === '교재/응시료' ? 'selected' : '' %>>교재/응시료</option>
+                <option value="프로젝트/회의비" <%= payment.category === '프로젝트/회의비' ? 'selected' : '' %>>프로젝트/회의비</option>
+                <option value="동아리/회비" <%= payment.category === '동아리/회비' ? 'selected' : '' %>>동아리/회비</option>
+            </optgroup>
+            <optgroup label="여가/기타">
+                <option value="여행/숙박" <%= payment.category === '여행/숙박' ? 'selected' : '' %>>여행/숙박</option>
+                <option value="문화생활" <%= payment.category === '문화생활' ? 'selected' : '' %>>문화생활 (영화, 전시 등)</option>
+                <option value="문구/기기" <%= payment.category === '문구/기기' ? 'selected' : '' %>>문구/전자기기</option>
+                <option value="기타" <%= payment.category === '기타' ? 'selected' : '' %>>기타</option>
+            </optgroup>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>설명</label>
+        <input type="text" name="description" value="<%= payment.description %>" required>
+    </div>
+
+    <div class="form-group">
+        <label>변동금액</label>
+        <input type="number" name="changeAmount" min="0" value="<%= payment.changeAmount %>" required>
+    </div>
+
+    <div class="form-group">
+        <label>현재금액</label>
+        <input type="number" name="currentAmount" min="0" value="<%= payment.currentAmount %>" required>
+    </div>
+
+    <div class="submit-wrapper">
+        <button type="submit" class="btn-submit">수정</button>
+    </div>
+</form>
+</div>

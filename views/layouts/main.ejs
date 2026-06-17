@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>가계부 관리 웹 서비스</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="top-nav">
+           <% if (typeof isLoggedIn !== 'undefined' && isLoggedIn) { %>
+                <span onclick="location.href='/logout'" style="cursor: pointer;">로그아웃</span>
+            <% } else { %>
+                <span onclick="location.href='/login'" style="cursor: pointer;">로그인</span>
+            <% } %>
+        </div>
+
+        <%- body %>
+
+        <%- include('../include/_footer') %>
+    </div>
+</body>
+</html>
